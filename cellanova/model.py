@@ -160,9 +160,10 @@ def calc_BE(adata, integrate_key, control_dict, var_cutoff = 0.9, k_max = 1500, 
     if k_select is not None:
         k = k_select
     else:
-        DD1_rev = np.array(sorted(np.sqrt(DD1[DD1 > 0]),reverse = True))
+        DD1_rev = np.array(sorted(DD1[DD1 > 0],reverse = True))
         variance = np.cumsum(DD1_rev ** 2) / np.sum(DD1_rev ** 2)
-        k = np.argmax(variance >= var_cutoff)
+        # argmax is a 0-based index; the number of components is index + 1
+        k = int(np.argmax(variance >= var_cutoff)) + 1
     _, DD1, VV1T = svds(res_combined, k = k)
 
     adata.varm['V_BE_basis'] = VV1T.T
@@ -232,9 +233,10 @@ def calc_TE(adata, integrate_key, #control_dict,
     if k_select is not None:
         k = k_select
     else:
-        DD2_rev = np.array(sorted(np.sqrt(DD2[DD2 > 0]),reverse = True))
+        DD2_rev = np.array(sorted(DD2[DD2 > 0],reverse = True))
         variance = np.cumsum(DD2_rev ** 2) / np.sum(DD2_rev ** 2)
-        k = np.argmax(variance >= var_cutoff)
+        # argmax is a 0-based index; the number of components is index + 1
+        k = int(np.argmax(variance >= var_cutoff)) + 1
     _, DD2, WW2T = svds(res_combined, k = k)
 
     adata.varm['W_TE_basis'] = WW2T.T
