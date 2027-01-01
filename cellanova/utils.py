@@ -24,8 +24,6 @@ def fit_knn(mat_train, mat_holdout, n_neighbors, algorithm = 'kd_tree'):
     # return nn indices and distances in train set for holdout set
     knn = NearestNeighbors(n_neighbors = n_neighbors, algorithm = algorithm).fit(mat_train)
     distances, indices = knn.kneighbors(mat_holdout)
-    indices = indices[:,1:]
-    distances = distances[:,1:]
 
     return indices, distances
 
